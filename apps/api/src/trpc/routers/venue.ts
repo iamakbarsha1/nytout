@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { router, publicProcedure, authedProcedure } from "../trpc.js";
+import * as venueService from "../../services/venue.js";
 
 export const venueRouter = router({
-  /** List venues with pagination and filters */
   list: publicProcedure
     .input(
       z.object({
@@ -10,23 +10,19 @@ export const venueRouter = router({
         limit: z.number().min(1).max(50).default(20),
         category: z.string().optional(),
         area: z.string().optional(),
-        openNow: z.boolean().optional(),
+        openNow: z.boolean().optional(), // TODO: implement open-now filter via operating_hours JSONB
       })
     )
-    .query(async ({ input }) => {
-      // TODO: Query venues from db with filters and cursor-based pagination
-      return { items: [], nextCursor: null };
+    .query(async ({ input, ctx }) => {
+      return venueService.listVenues(ctx.db, input);
     }),
 
-  /** Get a single venue by its URL slug */
   getBySlug: publicProcedure
     .input(z.object({ slug: z.string() }))
-    .query(async ({ input }) => {
-      // TODO: Fetch venue by slug with full details (hours, reviews, photos)
-      return null;
+    .query(async ({ input, ctx }) => {
+      return venueService.getVenueBySlug(ctx.db, input.slug);
     }),
 
-  /** Find venues near a lat/lng coordinate */
   nearby: publicProcedure
     .input(
       z.object({
@@ -36,12 +32,10 @@ export const venueRouter = router({
         limit: z.number().min(1).max(50).default(20),
       })
     )
-    .query(async ({ input }) => {
-      // TODO: Geospatial query for nearby venues
-      return { items: [] };
+    .query(async ({ input, ctx }) => {
+      return venueService.getNearbyVenues(ctx.db, input);
     }),
 
-  /** Full-text search across venues */
   search: publicProcedure
     .input(
       z.object({
@@ -49,20 +43,20 @@ export const venueRouter = router({
         limit: z.number().min(1).max(50).default(20),
       })
     )
-    .query(async ({ input }) => {
-      // TODO: Full-text search with pg_trgm or Supabase search
-      return { items: [] };
+    .query(async ({ input, ctx }) => {
+      return venueService.searchVenues(ctx.db, input);
     }),
 
-  /** Bookmark/unbookmark a venue */
   bookmark: authedProcedure
     .input(z.object({ venueId: z.string(), bookmarked: z.boolean() }))
     .mutation(async ({ input, ctx }) => {
-      // TODO: Toggle bookmark in user_bookmarks table
-      return { success: true };
+      return venueService.toggleBookmark(ctx.db, {
+        venueId: input.venueId,
+        userId: ctx.session.userId,
+        bookmarked: input.bookmarked,
+      });
     }),
 
-  /** Get trending venues (based on recent checkins, reviews, bookmarks) */
   trending: publicProcedure
     .input(
       z.object({
@@ -70,8 +64,7 @@ export const venueRouter = router({
         area: z.string().optional(),
       })
     )
-    .query(async ({ input }) => {
-      // TODO: Aggregate trending score from recent activity
-      return { items: [] };
+    .query(async ({ input, ctx }) => {
+      return venueService.getTrendingVenues(ctx.db, input);
     }),
 });

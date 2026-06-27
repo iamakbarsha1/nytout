@@ -6,7 +6,10 @@
   "targets": {
     "dev": {
       "executor": "nx:run-commands",
-      "options": { "command": "tsx watch src/index.ts", "cwd": "apps/api" }
+      "options": {
+        "command": "node --env-file=../../.env --import=tsx/esm --watch src/index.ts",
+        "cwd": "apps/api"
+      }
     },
     "build": {
       "executor": "nx:run-commands",

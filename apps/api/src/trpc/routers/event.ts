@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { router, publicProcedure, authedProcedure } from "../trpc.js";
+import * as eventService from "../../services/event.js";
 
 export const eventRouter = router({
-  /** List events with pagination and filters */
   list: publicProcedure
     .input(
       z.object({
@@ -14,32 +14,27 @@ export const eventRouter = router({
         venueId: z.string().optional(),
       })
     )
-    .query(async ({ input }) => {
-      // TODO: Query events with filters and cursor-based pagination
-      return { items: [], nextCursor: null };
+    .query(async ({ input, ctx }) => {
+      return eventService.listEvents(ctx.db, input);
     }),
 
-  /** Get a single event by slug */
   getBySlug: publicProcedure
     .input(z.object({ slug: z.string() }))
-    .query(async ({ input }) => {
-      // TODO: Fetch event with full details (venue, lineup, pricing)
-      return null;
+    .query(async ({ input, ctx }) => {
+      return eventService.getEventBySlug(ctx.db, input.slug);
     }),
 
-  /** Mark interest in an event */
+  /** Mark interest in an event — TODO: event_interests table not yet in schema */
   interested: authedProcedure
     .input(z.object({ eventId: z.string(), interested: z.boolean() }))
-    .mutation(async ({ input, ctx }) => {
-      // TODO: Toggle interested status in event_interests table
+    .mutation(async ({ input: _input, ctx: _ctx }) => {
       return { success: true };
     }),
 
-  /** Mark going to an event */
+  /** Mark going to an event — TODO: event_attendees table not yet in schema */
   going: authedProcedure
     .input(z.object({ eventId: z.string(), going: z.boolean() }))
-    .mutation(async ({ input, ctx }) => {
-      // TODO: Toggle going status in event_attendees table
+    .mutation(async ({ input: _input, ctx: _ctx }) => {
       return { success: true };
     }),
 });

@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { router, publicProcedure } from "../trpc.js";
+import * as searchService from "../../services/search.js";
 
 export const searchRouter = router({
-  /** Global search across venues, events, and rides */
   global: publicProcedure
     .input(
       z.object({
@@ -13,16 +13,10 @@ export const searchRouter = router({
         limit: z.number().min(1).max(30).default(10),
       })
     )
-    .query(async ({ input }) => {
-      // TODO: Federated search across venues, events, rides tables
-      return {
-        venues: [],
-        events: [],
-        rides: [],
-      };
+    .query(async ({ input, ctx }) => {
+      return searchService.globalSearch(ctx.db, input);
     }),
 
-  /** Auto-complete suggestions as user types */
   suggestions: publicProcedure
     .input(
       z.object({
@@ -30,8 +24,7 @@ export const searchRouter = router({
         limit: z.number().min(1).max(10).default(5),
       })
     )
-    .query(async ({ input }) => {
-      // TODO: Fast prefix search for autocomplete
-      return { items: [] };
+    .query(async ({ input, ctx }) => {
+      return searchService.getSuggestions(ctx.db, input);
     }),
 });
