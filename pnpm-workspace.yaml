@@ -1,0 +1,12 @@
+packages:
+  - "apps/*"
+  - "libs/*"
+  - "tools/*"
+
+onlyBuiltDependencies:
+  - esbuild
+  - nx
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "incremental": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": false,
+    "paths": {
+      "@nytout/shared": ["libs/shared/src/index.ts"],
+      "@nytout/shared/*": ["libs/shared/src/*"],
+      "@nytout/db": ["libs/db/src/index.ts"],
+      "@nytout/db/*": ["libs/db/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist", ".next"]
+}

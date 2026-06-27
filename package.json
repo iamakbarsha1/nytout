@@ -1,0 +1,25 @@
+{
+  "name": "@nytout/root",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "nx run web:dev",
+    "dev:api": "nx run api:dev",
+    "dev:all": "nx run-many --target=dev --projects=web,api",
+    "build": "nx run-many --target=build",
+    "typecheck": "nx run-many --target=typecheck",
+    "lint": "nx run-many --target=lint",
+    "test": "nx run-many --target=test",
+    "db:generate": "nx run db:generate",
+    "db:migrate": "nx run db:migrate",
+    "db:studio": "nx run db:studio"
+  },
+  "devDependencies": {
+    "nx": "^21.3.2",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

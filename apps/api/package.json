@@ -1,0 +1,30 @@
+{
+  "name": "@nytout/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format esm --dts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "@nytout/db": "workspace:*",
+    "@nytout/shared": "workspace:*",
+    "hono": "^4.7.11",
+    "@hono/node-server": "^1.14.3",
+    "@trpc/server": "^11.1.2",
+    "better-auth": "^1.2.8",
+    "drizzle-orm": "^0.44.2",
+    "zod": "^4.4.3",
+    "superjson": "^2.2.2"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.3",
+    "tsup": "^8.5.0",
+    "typescript": "^5",
+    "@types/node": "^20"
+  }
+}

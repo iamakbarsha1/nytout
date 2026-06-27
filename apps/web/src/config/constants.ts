@@ -1,0 +1,42 @@
+export const NIGHT_ROUTES_CHENNAI = [
+  {
+    name: "ECR Coastal Run",
+    slug: "ecr-coastal-run",
+    distance_km: 45,
+    estimated_minutes: 60,
+    description: "Scenic coastal drive from Thiruvanmiyur to Mahabalipuram. Empty roads after 11 PM, ocean breeze, moonlit beaches.",
+    route_type: "coastal",
+  },
+  {
+    name: "Marina Midnight Loop",
+    slug: "marina-midnight-loop",
+    distance_km: 12,
+    estimated_minutes: 25,
+    description: "Marina Beach Road to Foreshore Estate and back. Iconic Chennai night drive. Street food stops along the way.",
+    route_type: "city",
+  },
+  {
+    name: "OMR Expressway Sprint",
+    slug: "omr-expressway-sprint",
+    distance_km: 30,
+    estimated_minutes: 35,
+    description: "Sholinganallur to Kelambakkam on the IT corridor. Wide roads, minimal traffic post-midnight.",
+    route_type: "highway",
+  },
+  {
+    name: "Mahabalipuram Heritage Run",
+    slug: "mahabalipuram-heritage-run",
+    distance_km: 55,
+    estimated_minutes: 75,
+    description: "ECR to Mahabalipuram with shore temple views at dawn. Best for early risers or all-nighters.",
+    route_type: "scenic",
+  },
+  {
+    name: "Besant Nagar Beach Circuit",
+    slug: "besant-nagar-beach-circuit",
+    distance_km: 8,
+    estimated_minutes: 20,
+    description: "Elliot's Beach loop through quiet residential streets. Chill ride with chai stop at Bessie Beach.",
+    route_type: "city",
+  },
+] as const;

@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "outDir": "../../dist/apps/api",
+    "rootDir": "src",
+    "paths": {
+      "@nytout/shared": ["../../libs/shared/src/index.ts"],
+      "@nytout/shared/*": ["../../libs/shared/src/*"],
+      "@nytout/db": ["../../libs/db/src/index.ts"],
+      "@nytout/db/*": ["../../libs/db/src/*"]
+    }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
